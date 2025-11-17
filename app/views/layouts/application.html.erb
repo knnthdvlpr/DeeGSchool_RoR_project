@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "Students Enrollment List" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="Students Dir">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
+    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <%# Includes all stylesheet files in app/assets/stylesheets %>
+    <%= stylesheet_link_tag "tailwind", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body class="min-h-screen flex flex-col scroll-smooth">
+  <%= render 'students/header' %>
+
+  <main class="flex-grow flex justify-center pt-20">
+    <%= yield %>
+  </main>
+
+  <%= render 'students/footer' %>
+
+  <!-- 🔥 Modal goes here -->
+<dialog id="login_modal" class="modal">
+  <div class="modal-box relative">
+
+    <form method="dialog">
+      <button class="btn btn-sm btn-circle btn-ghost absolute right-2 top-2">✕</button>
+    </form>
+
+    <%# Provide Devise variables globally so pages like Landing#index do not crash %>
+    <% resource_name ||= :user %>
+    <% resource ||= User.new %>
+    <% devise_mapping ||= Devise.mappings[:user] %>
+
+    <%= render "devise/sessions/new",
+               resource: resource,
+               resource_name: resource_name,
+               devise_mapping: devise_mapping %>
+
+  </div>
+</dialog>
+
+</body>
+
+</html>

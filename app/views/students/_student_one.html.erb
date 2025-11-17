@@ -1,0 +1,35 @@
+<div class="max-w-lg mx-auto my-17 bg-gray-800  shadow rounded-xl p-15
+            transform transition duration-300 hover:scale-[1.02] hover:shadow-xl 
+            animate-[fadeIn_0.4s_ease]">
+
+  <div class="flex flex-col items-center text-center">
+
+    <img alt="student"
+         class="w-58 h-58 bg-gray-100 object-cover object-center rounded-full mb-6"
+         src="https://dummyimage.com/140x140" />
+
+    <h2 class="text-2xl font-semibold text-white mb-2">
+      <%= student.first_name %> <%= student.last_name %>
+    </h2>
+
+   <div class="mt-4 p-4 bg-white rounded-lg shadow-md space-y-3 p-15">
+    <p class="text-black text-lg">
+    <span class="font-semibold text-black-300">Email:</span> <%= student.email %>
+    </p>
+  <p class="text-black  text-lg">
+    <span class="font-semibold text-black-300">Phone:</span> <%= student.phone %>
+  </p>
+  <p class="text-black  text-lg">
+    <span class="font-semibold text-black-300">Course:</span> <%= student.enrolled_course %>
+  </p>
+</div>
+
+  </div>
+</div>
+
+<style>
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+</style>

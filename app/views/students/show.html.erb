@@ -1,0 +1,38 @@
+<% if notice.present? %>
+  <div class="mb-4 rounded-md bg-green-100 text-green-800 px-4 py-2 text-sm">
+    <%= notice %>
+  </div>
+<% end %>
+
+<!-- Back button ABOVE the card -->
+<div class="max-w-lg mx-auto mb-4 mt-10 pl-75" >
+  <%= link_to students_path, class: "inline-flex items-center gap-2 px-4 py-2 bg-gray-200 
+                text-gray-800 rounded-md transition transform duration-200 
+                hover:shadow-lg hover:scale-105 text-sm whitespace-nowrap" do %>
+
+    <%= image_tag "back_button.png", class: "h-6 w-auto", alt: "Back Button" %>
+    <span>Back</span>
+
+  <% end %>
+</div>
+
+<!-- The Student Card -->
+<%= render "student_one", student: @student %>
+
+<!-- Edit + Delete buttons BELOW the card -->
+
+  <div class="mt-6 flex flex-col gap-4 max-w-lg mx-auto mt-11 pr-75">
+    <% if user_signed_in? %>
+    <%= link_to "Edit", edit_student_path(@student),
+        class: "w-full text-center px-8 py-1 bg-gray-800 text-white rounded-lg text-lg hover:bg-blue-700 transition" %>
+
+    <%= button_to "Drop", @student, method: :delete,
+        data: { turbo_confirm: "Delete this student?" },
+        class: "w-full text-center px-8 py-1 bg-red-600 text-white rounded-lg text-lg hover:bg-red-700 transition" %>
+    <% end %>
+  </div>
+
+
+
+
+

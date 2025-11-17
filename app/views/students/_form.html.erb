@@ -1,0 +1,76 @@
+<section class="text-gray-600 body-font relative">
+  <div class="container px-5 py-24 mx-auto">
+    <div class="flex flex-col text-center w-full mb-12">
+      <h1 class="sm:text-3xl text-2xl font-medium title-font mb-4 text-gray-900">Student Information</h1>
+      
+      <p class="lg:w-2/3 mx-auto leading-relaxed text-base">Fill out the form below to register the student with their desired course.</p>
+    </div>
+    
+    <%= form_with(model: student, class: "lg:w-1/2 md:w-2/3 mx-auto") do |form| %>
+      <% if student.errors.any? %>
+        <div class="p-4 mb-4 bg-red-100 border border-red-400 rounded">
+          <h2 class="text-red-700 font-semibold mb-2">
+            <%= pluralize(student.errors.count, "error") %> prohibited this student from being saved:
+          </h2>
+          <ul class="list-disc list-inside text-red-600">
+            <% student.errors.each do |error| %>
+              <li><%= error.full_message %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+
+      <div class="flex flex-wrap -m-4">
+        <div class="p-2 w-full">
+          <div class="relative">
+            <%= form.label :first_name, "First Name", class: "leading-7 text-sm text-gray-600 font-medium" %>
+            <%= form.text_field :first_name, class: "w-full bg-gray-100 bg-opacity-50 rounded border border-gray-300 focus:border-indigo-500 focus:bg-white focus:ring-2 focus:ring-indigo-200 text-base outline-none text-gray-700 py-1 px-3 leading-8 transition-colors duration-200 ease-in-out" %>
+          </div>
+        </div>
+        
+        <div class="p-2 w-full">
+          <div class="relative">
+            <%= form.label :last_name, "Last Name", class: "leading-7 text-sm text-gray-600 font-medium" %>
+            <%= form.text_field :last_name, class: "w-full bg-gray-100 bg-opacity-50 rounded border border-gray-300 focus:border-indigo-500 focus:bg-white focus:ring-2 focus:ring-indigo-200 text-base outline-none text-gray-700 py-1 px-3 leading-8 transition-colors duration-200 ease-in-out" %>
+          </div>
+        </div>
+        
+        <div class="p-2 w-full">
+          <div class="relative">
+            <%= form.label :email, "Email", class: "leading-7 text-sm text-gray-600 font-medium" %>
+            <%= form.text_field :email, class: "w-full bg-gray-100 bg-opacity-50 rounded border border-gray-300 focus:border-indigo-500 focus:bg-white focus:ring-2 focus:ring-indigo-200 text-base outline-none text-gray-700 py-1 px-3 leading-8 transition-colors duration-200 ease-in-out" %>
+          </div>
+        </div>
+        
+        <div class="p-2 w-full">
+          <div class="relative">
+            <%= form.label :phone, "Phone", class: "leading-7 text-sm text-gray-600 font-medium" %>
+            <%= form.text_field :phone, class: "w-full bg-gray-100 bg-opacity-50 rounded border border-gray-300 focus:border-indigo-500 focus:bg-white focus:ring-2 focus:ring-indigo-200 text-base outline-none text-gray-700 py-1 px-3 leading-8 transition-colors duration-200 ease-in-out" %>
+          </div>
+        </div>
+        
+        <div class="p-2 w-full">
+          <div class="relative">
+            <%= form.label :enrolled_course, "Enrolled Course", class: "leading-7 text-sm text-gray-600 font-medium" %>
+            <%= form.select :enrolled_course, [
+              "Fullstack Development",
+              "Cloud Engineering",
+              "DevOps",
+              "Data Engineering",
+              "Backend Developer",
+              "Frontend Developer",
+              "Electronics & Communication Engineering",
+              "Computer Science",
+              "Data Analyst",
+              "IT Helpdesk/Support"
+            ], { prompt: "Select a course" }, class: "w-full py-2 bg-gray-100 bg-opacity-50 rounded border border-gray-300 focus:border-indigo-500 focus:bg-white focus:ring-2 focus:ring-indigo-200 text-base outline-none text-gray-700 py-1 px-3 leading-8 transition-colors duration-200 ease-in-out" %>
+          </div>
+        </div>
+        
+        <div class="p-2 w-full mt-3">
+          <%= form.submit "Save", class: "flex mx-auto text-white bg-gray-800 border-0 py-2 px-15 focus:outline-none hover:bg-blue-600 rounded text-lg cursor-pointer" %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</section>

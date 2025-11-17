@@ -1,0 +1,64 @@
+<nav class="bg-white shadow dark:bg-gray-800">
+  <div class="container mx-auto px-8 py-4 flex items-center justify-between">
+
+    <!-- LEFT: Logo + Title -->
+    <%= link_to root_path, class: "flex items-center space-x-4" do %>
+    <%= image_tag "college-round.svg", class: "h-14 w-auto", alt: "College Logo" %>
+        <span class="text-2xl xl:text-3xl font-extrabold text-gray-900 dark:text-white tracking-wide">
+            DeeG School
+        </span>
+    <% end %>
+
+    <!-- RIGHT: Nav links + Search + Auth -->
+    <div class="flex items-center space-x-6">
+
+      <!-- Navigation links -->
+      <% if !user_signed_in? %>
+      <div class="flex items-center space-x-6">
+        <a href="#home" class="text-gray-700 dark:text-gray-200 hover:text-blue-500">Home</a>
+        <a href="#about" class="text-gray-700 dark:text-gray-200 hover:text-blue-500">About</a>
+        <a href="#contact" class="text-gray-700 dark:text-gray-200 hover:text-blue-500">Contact</a>
+      </div>
+      <% end %>
+
+      <% if user_signed_in? %>
+      <!-- Search bar -->
+        <div class="relative w-64 xl:w-80">
+            <span class="absolute inset-y-0 left-0 flex items-center pl-3">
+                <svg class="w-5 h-5 text-gray-400" viewBox="0 0 24 24" fill="none">
+                    <path d="M21 21L15 15M17 10C17 13.866 13.866 17 10 17
+                        C6.13401 17 3 13.866 3 10
+                        C3 6.13401 6.13401 3 10 3
+                        C13.866 3 17 6.13401 17 10Z"
+                    stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+            </span>
+
+        <input type="text"
+               class="w-full py-2 pl-10 pr-3 text-gray-700 bg-white border rounded-lg 
+                      dark:bg-gray-800 dark:text-gray-300 dark:border-gray-600
+                      focus:border-blue-400 dark:focus:border-blue-300 
+                      focus:outline-none focus:ring focus:ring-opacity-40 focus:ring-blue-300"
+               placeholder="Search">
+        </div>
+      <% end %>
+
+      <!-- Auth buttons -->
+      <div class="ml-4">
+        <% if user_signed_in? %>
+          <%= button_to "Logout", destroy_user_session_path, method: :delete,
+              data: { confirm: "Do you want to log out?" },
+              class: "px-4 py-2 bg-red-500 text-white rounded hover:bg-red-600" %>
+        <% else %>
+          <button 
+            class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700"
+            onclick="document.getElementById('login_modal').showModal()">
+            Log In
+          </button>
+        <% end %>
+      </div>
+
+    </div>
+  </div>
+</nav>

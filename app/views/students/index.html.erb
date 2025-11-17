@@ -1,0 +1,36 @@
+<p class="text-green-600"><%= notice %></p>
+
+<section class="container px-2 py-4">
+  <div class="container px-5 py-10 mx-auto">
+    <!-- Heading with button -->
+    <div class="flex items-center justify-between mb-3">
+      
+      <!-- Centered Heading & Description -->
+      <div class="flex-1 text-center">
+        <h1 class="sm:text-3xl text-2xl font-medium title-font text-gray-900 pb-4">Enrolled Students</h1>
+        <p class="lg:w-2/3 mx-auto leading-relaxed text-base text-gray-700 dark:text-gray-300 mb-3">
+          Click on any student card below to view full details.
+        </p>
+      </div>
+
+
+      <!-- Add New Student Button -->
+      <div class="flex-shrink-0 ml-4">
+        <% if user_signed_in? %>
+          <%= link_to new_student_path, class: "inline-flex items-center px-6 py-2 bg-gray-800 hover:bg-blue-600 text-white font-semibold rounded-lg shadow-md transition" do %>
+            <span class="mr-2">Add</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+            </svg>
+          <% end %>
+        <% end %> 
+      </div>
+    </div>
+    
+   
+    <!-- Student Cards Grid -->
+    <div class="flex flex-wrap -m-2">
+      <%= render @students %>
+    </div>
+  </div>
+</section>
